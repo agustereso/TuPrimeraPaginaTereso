@@ -1,0 +1,23 @@
+{% extends "Tienda/base.html" %}
+{% block content %}
+<h2 class="mb-3">Buscar producto</h2>
+
+<div class="card p-4 mb-3">
+    <form method="get">
+        {{ form.as_p }}
+        <button class="btn btn-dark" type="submit">Buscar</button>
+    </form>
+</div>
+
+<ul class="list-group">
+    {% for p in resultados %}
+    <li class="list-group-item d-flex justify-content-between">
+        <span>{{ p.nombre }}</span>
+        <span>${{ p.precio }}</span>
+    </li>
+    {% empty %}
+    <li class="list-group-item">Sin resultados.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
